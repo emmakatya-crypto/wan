@@ -9,14 +9,14 @@ module.exports = async (kernel) => {
       {
         method: "shell.run",
         params: {
-          venv: "venv",
+          venv: "env",
           env: {
             SERVER_NAME: "127.0.0.1",
             SERVER_PORT: port
           },
           path: "app",
           message: [
-            "python wgp.py --multiple-images --advanced {{args.compile ? '--compile' : ''}}"
+            "python wgp.py --multiple-images --perc-reserved-mem-max 0.05 {{args.compile ? '--compile' : ''}}"
           ],
           on: [{
             "event": "/http:\/\/[0-9.:]+/",   
